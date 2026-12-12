@@ -1,7 +1,7 @@
 <div align="center">
 
 
-<a href="https://www.dinujaransara.dev/"><img src="assets/header.svg" alt="Dinuja Ransara. Engineering ideas. Designing impact." width="100%"></a>
+<a href="https://www.dinujaransara.dev/"><img src="assets/header-samurai.svg" alt="Dinuja Ransara. Engineering ideas. Designing impact." width="100%"></a>
 
 [![Website](https://img.shields.io/badge/Website-71BF19?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dinujaransara.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0D0D0D?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dinuja-ransara)
