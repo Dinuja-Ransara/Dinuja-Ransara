@@ -1,36 +1,57 @@
-"""Draws assets/contrib.svg: your contribution grid lit by a sweeping light beam."""
-import json, os, urllib.request
+"""Draws assets/contrib.svg, an animated 3D skyline of your public GitHub contribution calendar."""
+import re, urllib.request
 
-def fetch():
-    token = os.environ.get("GH_TOKEN")
-    if not token:
-        return None
-    q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{weekday contributionLevel}}}}}}"
-    req = urllib.request.Request("https://api.github.com/graphql",
-        json.dumps({"query": q, "variables": {"u": "Dinuja-Ransara"}}).encode(),
-        {"Authorization": "bearer " + token})
-    data = json.load(urllib.request.urlopen(req))
-    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+USER = "Dinuja-Ransara"
+req = urllib.request.Request(f"https://github.com/users/{USER}/contributions", headers={"X-Requested-With": "XMLHttpRequest", "User-Agent": "profile-readme"})
+html = urllib.request.urlopen(req, timeout=30).read().decode()
 
-cal = fetch()
-weeks = cal["weeks"] if cal else [{"contributionDays": [{"weekday": d, "contributionLevel": "NONE"} for d in range(7)]}] * 53
-colors = {"NONE": "#181a17", "FIRST_QUARTILE": "#24420f", "SECOND_QUARTILE": "#3f7214", "THIRD_QUARTILE": "#71BF19", "FOURTH_QUARTILE": "#c3f53c"}
-cells = ""
-for x, week in enumerate(weeks):
-    for day in week["contributionDays"]:
-        level = day["contributionLevel"]
-        px, py = 41 + x * 21, 62 + day["weekday"] * 21
-        live = "" if level == "NONE" else f' class="k" style="animation-delay:{x / len(weeks) * 6:.2f}s"'
-        cells += f'<rect x="{px}" y="{py}" width="16" height="16" rx="8" fill="{colors[level]}"{live}/>'
-total = f'{cal["totalContributions"]} contributions in the last year' if cal else "Waiting for the first workflow run"
-css = (".k{transform-box:fill-box;transform-origin:center;animation:k 6s infinite}"
-       "@keyframes k{0%{transform:scale(1.5);filter:brightness(1.8)}12%,100%{transform:scale(1)}}"
-       ".b{animation:b 6s linear infinite}@keyframes b{to{transform:translateX(1110px)}}"
-       "@media (prefers-reduced-motion:reduce){*{animation:none!important}.b{opacity:0}}")
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="Contribution grid">'
-       f'<style>{css}</style><defs><linearGradient id="g"><stop offset="0" stop-color="#71BF19" stop-opacity="0"/><stop offset="1" stop-color="#71BF19" stop-opacity=".35"/></linearGradient>'
-       f'<clipPath id="c"><rect width="1200" height="240" rx="20"/></clipPath></defs><g clip-path="url(#c)"><rect width="1200" height="240" fill="#0D0D0D"/>{cells}'
-       f'<g class="b"><rect x="-49" y="52" width="90" height="164" fill="url(#g)"/><rect x="40" y="52" width="2" height="164" fill="#c3f53c"/></g></g>'
-       f'<text x="600" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#fff">{total}</text></svg>')
-os.makedirs("assets", exist_ok=True)
+counts = {}
+for cid, text in re.findall(r'<tool-tip[^>]*for="(contribution-day-component-\d+-\d+)"[^>]*>\s*([^<]+)', html):
+    m = re.match(r"([\d,]+) contribution", text)
+    counts[cid] = int(m[1].replace(",", "")) if m else 0
+days = []
+for tag in re.findall(r'<td[^>]*data-date="[^>]*>', html):
+    a = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+    d, w = map(int, a["id"].split("-")[-2:])
+    days.append((a["data-date"], w, d, counts.get(a["id"], 0)))
+if not days:
+    raise SystemExit("GitHub page layout changed: no days found, keeping the old image")
+days.sort()
+
+total = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+total = total[1] if total else str(sum(c for *_, c in days))
+best_run = run = 0
+for *_, c in days:
+    run = run + 1 if c else 0
+    best_run = max(best_run, run)
+peak = max(c for *_, c in days) or 1
+
+def shade(colour, f):
+    return "#" + "".join(f"{int(int(colour[i:i+2], 16) * f):02x}" for i in (1, 3, 5))
+
+blocks = ""
+for date, w, d, c in sorted(days, key=lambda t: (t[1] + t[2], t[2])):
+    x, y = 190 + (w - d) * 16, 190 + (w + d) * 7.6
+    h = 3 + (c / peak) ** 0.55 * 95 if c else 3
+    top = "#1d211b" if not c else ["#2f5a12", "#4f8c17", "#71BF19", "#c3f53c"][min(3, int((c / peak) ** 0.5 * 4))]
+    block = (f'<path fill="{shade(top, .45)}" d="M{x-14} {y}v{-h}l14 7v{h}z"/>'
+             f'<path fill="{shade(top, .7)}" d="M{x+14} {y}v{-h}l-14 7v{h}z"/>'
+             f'<path fill="{top}" d="M{x} {y-h-7}l14 7l-14 7l-14 -7z"/>')
+    if c:
+        block = f'<g class="up" style="animation-delay:{w*.035:.2f}s"><g class="glow" style="animation-delay:{w*.11:.2f}s">{block}</g></g>'
+    blocks += block
+
+stats = ""
+for i, (value, label) in enumerate([(total, "contributions this year"), (sum(1 for *_, c in days if c), "active days"), (best_run, "day longest streak"), (peak, "best single day")]):
+    y = 80 + i * 74
+    stats += (f'<text x="1150" y="{y}" text-anchor="end" font-size="34" font-weight="800" fill="#71BF19">{value}</text>'
+              f'<text x="1150" y="{y+22}" text-anchor="end" font-size="15" fill="#a6a6a6">{label}</text>')
+
+css = (".up{animation:up 1s cubic-bezier(.2,1.4,.4,1) both}@keyframes up{from{opacity:0;transform:translateY(-40px)}}"
+       ".glow{animation:glow 6s infinite}@keyframes glow{0%,16%,100%{filter:brightness(1)}8%{filter:brightness(1.9)}}"
+       "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="{total} contributions in the last year" font-family="Segoe UI,Arial,sans-serif">'
+       f'<style>{css}</style><rect width="1200" height="720" rx="20" fill="#0D0D0D"/>'
+       f'<text x="44" y="56" font-size="28" font-weight="800" fill="#fff">Contribution skyline</text>'
+       f'<text x="44" y="82" font-size="14" fill="#a6a6a6">{days[0][0]} to {days[-1][0]}</text>{blocks}{stats}</svg>')
 open("assets/contrib.svg", "w").write(svg)

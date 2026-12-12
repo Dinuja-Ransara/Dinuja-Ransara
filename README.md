@@ -12,7 +12,7 @@
 
 <h2 align="center">Intelligent systems, engineered to be secure</h2>
 
-I’m a Computer Scientist and AI Engineer and an undergraduate at **NSBM Green University**, working where **AI** meets **cybersecurity**. I’m co-founding a new venture (**coming soon**) and I’m the Founder of **IDIS Graphix** (design and motion studio).
+I’m a Computer Scientist and AI Engineer working where **AI** meets **cybersecurity**. I’m co-founding a new venture (**coming soon**) and I’m the Founder of **IDIS Graphix** (design and motion studio).
 
 <img src="assets/terminal.svg" alt="Terminal intro" width="100%">
 
@@ -28,7 +28,7 @@ I’m a Computer Scientist and AI Engineer and an undergraduate at **NSBM Green 
 
 <h2 align="center">Skill proficiency</h2>
 
-<img src="assets/skills.svg" alt="Skill rings" width="100%">
+<img src="assets/skills.svg" alt="Skills" width="100%">
 
 <h2 align="center">Toolbox</h2>
 
@@ -45,9 +45,7 @@ Generative AI, REST APIs and MVC, cryptography, TCP/IP networking, threat modeli
 <h2 align="center">Activity</h2>
 
 
-<img src="https://streak-stats.demolab.com/?user=Dinuja-Ransara&hide_border=true&background=0D0D0D&ring=71BF19&fire=71BF19&currStreakLabel=71BF19&sideNums=FFFFFF&currStreakNum=FFFFFF&sideLabels=FFFFFF&dates=A6A6A6" alt="GitHub streak" height="170">
-
-<img src="assets/contrib.svg" alt="Contribution grid" width="100%">
+<img src="assets/contrib.svg" alt="3D contribution skyline" width="100%">
 
 <br>
 
