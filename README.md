@@ -18,13 +18,13 @@ I’m a Computer Scientist and AI Engineer working where **AI** meets **cybersec
 
 <h2 align="center">Projects</h2>
 
-| Project | What it is |
-| :---: | :---: |
-| [**Eventra**](https://github.com/Dinuja-Ransara/Eventra) | Event platform. [Live demo](https://eventara-l033.onrender.com/) |
-| [**GitLore**](https://github.com/Dinuja-Ransara/GitLore) | Turns Git histories into game-like campaign maps and live dashboards |
-| [**Recruitment Platform**](https://github.com/Dinuja-Ransara/Recruitment-Platform) | AI recruitment platform in C# with explainable offline CV matching |
-| [**Locus**](https://github.com/Dinuja-Ransara/Locus) | TypeScript project |
-| [**Sentinel File System**](https://github.com/Dinuja-Ransara/Sentinel-File-System) | TypeScript project |
+<a href="https://github.com/Dinuja-Ransara/Eventra"><img src="assets/project-0.svg" alt="Eventra" width="49%"></a>
+<a href="https://github.com/Dinuja-Ransara/GitLore"><img src="assets/project-1.svg" alt="GitLore" width="49%"></a>
+<a href="https://github.com/Dinuja-Ransara/Recruitment-Platform"><img src="assets/project-2.svg" alt="Recruitment Platform" width="49%"></a>
+<a href="https://github.com/Dinuja-Ransara/Locus"><img src="assets/project-3.svg" alt="Locus" width="49%"></a>
+<a href="https://github.com/Dinuja-Ransara/Sentinel-File-System"><img src="assets/project-4.svg" alt="Sentinel File System" width="49%"></a>
+
+[Eventra live demo](https://eventara-l033.onrender.com/)
 
 <h2 align="center">Skill proficiency</h2>
 
@@ -42,10 +42,10 @@ Generative AI, REST APIs and MVC, cryptography, TCP/IP networking, threat modeli
 
 <img src="assets/journey.svg" alt="Career timeline from AP.LK to a new venture coming soon" width="100%">
 
-<h2 align="center">Activity</h2>
+<h2 align="center">My code bonsai</h2>
 
 
-<img src="assets/contrib.svg" alt="3D contribution skyline" width="100%">
+<img src="assets/contrib.svg" alt="Yearly contribution bonsai" width="100%">
 
 <br>
 
