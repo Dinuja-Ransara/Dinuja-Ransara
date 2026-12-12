@@ -14,8 +14,6 @@
 
 I’m a Computer Scientist and AI Engineer working where **AI** meets **cybersecurity**. I’m co-founding a new venture (**coming soon**) and I’m the Founder of **IDIS Graphix** (design and motion studio).
 
-<img src="assets/terminal.svg" alt="Terminal intro" width="100%">
-
 <h2 align="center">Projects</h2>
 
 <a href="https://github.com/Dinuja-Ransara/Eventra"><img src="assets/project-0.svg" alt="Eventra" width="49%"></a>
