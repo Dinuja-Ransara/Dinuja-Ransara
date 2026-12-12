@@ -1,91 +1,57 @@
 <div align="center">
 
-<!-- ================= ANIMATED HEADER BANNER ================= -->
-<img src="assets/banner-light-sweep.svg" alt="Banner" width="100%">
 
-<br><br>
+<a href="https://www.dinujaransara.dev/"><img src="assets/header.svg" alt="Dinuja Ransara. Engineering ideas. Designing impact." width="100%"></a>
 
-<!-- ================= TYPING / GLITCH LINE ================= -->
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=900&size=28&pause=1000&color=71BF19&center=true&vCenter=true&width=900&lines=%3E+SYSTEM+ONLINE%3A+DINUJA+RANSARA;%3E+FUTURE+ENTREPRENEUR+%7C+CS+UNDERGRAD;%3E+ARCHITECTING+BACKEND+%2B+DIGITAL+CREATION" alt="Glitch Typing" />
-</a>
+[![Website](https://img.shields.io/badge/Website-71BF19?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dinujaransara.dev/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0D0D0D?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dinuja-ransara)
+[![YouTube](https://img.shields.io/badge/YouTube-0D0D0D?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@dinuja_ransara)
+[![Email](https://img.shields.io/badge/Email-0D0D0D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dinujaransara0204@gmail.com)
+[![CV](https://img.shields.io/badge/Download_CV-0D0D0D?style=for-the-badge)](https://www.dinujaransara.dev/cv)
 
-<br>
 
-<img src="https://komarev.com/ghpvc/?username=Dinuja-Ransara&style=for-the-badge&color=539409&label=PROFILE+VIEWS" alt="Profile Views"/>
-<img src="https://img.shields.io/badge/STATUS-ONLINE-539409?style=for-the-badge&labelColor=0D1117" alt="Status"/>
+<h2 align="center">Intelligent systems, engineered to be secure</h2>
 
-</div>
+I’m a Computer Scientist and AI Engineer and an undergraduate at **NSBM Green University**, working where **AI** meets **cybersecurity**. I’m co-founding a new venture (**coming soon**) and I’m the Founder of **IDIS Graphix** (design and motion studio).
 
----
+<img src="assets/terminal.svg" alt="Terminal intro" width="100%">
 
-### **SYSTEM OVERVIEW**
+<h2 align="center">Projects</h2>
 
-> **"Bridging scalable technical infrastructure with high-impact visual storytelling."**
+| Project | What it is |
+| :---: | :---: |
+| [**Eventra**](https://github.com/Dinuja-Ransara/Eventra) | Event platform. [Live demo](https://eventara-l033.onrender.com/) |
+| [**GitLore**](https://github.com/Dinuja-Ransara/GitLore) | Turns Git histories into game-like campaign maps and live dashboards |
+| [**Recruitment Platform**](https://github.com/Dinuja-Ransara/Recruitment-Platform) | AI recruitment platform in C# with explainable offline CV matching |
+| [**Locus**](https://github.com/Dinuja-Ransara/Locus) | TypeScript project |
+| [**Sentinel File System**](https://github.com/Dinuja-Ransara/Sentinel-File-System) | TypeScript project |
 
-* **ACADEMIC CORE:** **Computer Science Undergraduate** at **NSBM Green University** (Faculty of Computing).
-* **LEADERSHIP ROLE:** **President** of the **NFORCE Club**, orchestrating high-tech enterprise events and strategic board frameworks.
-* **CREATIVE ENGINE:** **Founder & Lead Designer** at **Idis Graphix**, breaking standard frames to build custom digital experiences.
-* **VISION:** Functioning as a live **"Knowledge Share Bank"** to elevate fellow developers and tech pioneers.
+<h2 align="center">Skill proficiency</h2>
 
----
+<img src="assets/skills.svg" alt="Skill rings" width="100%">
 
-### **CORE ARCHITECTURES & MISSIONS**
+<h2 align="center">Toolbox</h2>
 
-| Module / Project | Technical Scope & Execution | Status / Links |
-| :--- | :--- | :--- |
-| **University Club Event Portal** | Full-cycle management portal handling functional requirements, cost schedules, and resource planning. | `Spring Boot` `GCP` |
-| **Custom Video Editor** | High-performance rendering pipeline using modern APIs for non-destructive digital media creation. | `Java` `APIs` |
-| **NFORCE Leadership & Tech Hub** | Directing strategic roadmap development, tech entrepreneurship programs, and board initiatives. | `Leadership` |
 
----
+![Tech stack](https://skillicons.dev/icons?i=py,ts,java,react,nextjs,flutter,spring,dotnet,nodejs,docker,postgres,mysql,mongodb,redis,firebase,aws,azure,git,github,figma,ae,ps,ai,pr&perline=12&theme=dark)
 
-### **SKILL PROFICIENCY**
 
-<div align="center">
-  <img src="assets/skill-rings.svg" alt="Skill Rings" width="100%">
-</div>
+Generative AI, REST APIs and MVC, cryptography, TCP/IP networking, threat modeling, Agile and Scrum, public speaking and mentoring.
 
----
+<h2 align="center">Journey</h2>
 
-### **TECH STACK**
+<img src="assets/journey.svg" alt="Career timeline from AP.LK to a new venture coming soon" width="100%">
 
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=java,spring,gcp,firebase,linux,git,github,figma,ps,pr,ae,ai&theme=dark" alt="Tech Stack" />
-  </a>
-</div>
+<h2 align="center">Activity</h2>
 
----
 
-### **LIVE TELEMETRY & ACTIVITY**
+<img src="https://streak-stats.demolab.com/?user=Dinuja-Ransara&hide_border=true&background=0D0D0D&ring=71BF19&fire=71BF19&currStreakLabel=71BF19&sideNums=FFFFFF&currStreakNum=FFFFFF&sideLabels=FFFFFF&dates=A6A6A6" alt="GitHub streak" height="170">
 
-<div align="center">
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Dinuja-Ransara&theme=radical&hide_border=true&background=0D1117&ring=71BF19&fire=71BF19&currStreakLabel=71BF19" alt="GitHub Streak" height="165">
-
-<br><br>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Dinuja-Ransara&theme=react-dark&bg_color=0D1117&color=71BF19&line=71BF19&point=FFFFFF&hide_border=true" alt="Activity Graph" width="100%">
-
-</div>
-
----
-
-<div align="center">
-
-### **ESTABLISH CONTACTS**
+<img src="assets/contrib.svg" alt="Contribution grid" width="100%">
 
 <br>
 
-<a href="https://www.linkedin.com/in/dinuja-ransara">
-  <img src="https://img.shields.io/badge/Let's_talk-71BF19?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=71BF19" alt="Let's Talk LinkedIn" />
-</a>
-<a href="mailto:dinuja.ransara@gmail.com">
-  <img src="https://img.shields.io/badge/Secure_Email-71BF19?style=for-the-badge&logo=gmail&logoColor=white&labelColor=71BF19" alt="Email" />
-</a>
-<a href="https://dinuja-portfolio-nu.vercel.app/projects">
-  <img src="https://img.shields.io/badge/Portfolio_Hub-71BF19?style=for-the-badge&logo=vercel&logoColor=white&labelColor=71BF19" alt="Portfolio" />
-</a>
+**Have a role, project or idea?** [Let’s build something.](https://www.dinujaransara.dev/#contact)
+
 
 </div>
