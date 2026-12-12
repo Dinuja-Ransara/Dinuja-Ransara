@@ -4,7 +4,7 @@ on:
     - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
-    paths: ["scripts/contrib.py", ".github/workflows/contrib.yml"]
+    paths: ["scripts/*.py", ".github/workflows/contrib.yml"]
 permissions:
   contents: write
 jobs:
@@ -12,9 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/cards.py
       - run: python3 scripts/contrib.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contrib.svg
+          git add assets
           git diff --cached --quiet || (git commit -m "Update contribution animation" && git push)

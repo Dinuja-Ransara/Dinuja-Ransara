@@ -3,7 +3,7 @@
 
 <a href="https://www.dinujaransara.dev/"><img src="assets/header.svg" alt="Dinuja Ransara. Engineering ideas. Designing impact." width="100%"></a>
 
-[![Website](https://img.shields.io/badge/Website-71BF19?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dinujaransara.dev/)
+[![Website](https://img.shields.io/badge/Website-9dbf9e?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dinujaransara.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0D0D0D?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dinuja-ransara)
 [![YouTube](https://img.shields.io/badge/YouTube-0D0D0D?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@dinuja_ransara)
 [![Email](https://img.shields.io/badge/Email-0D0D0D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dinujaransara0204@gmail.com)

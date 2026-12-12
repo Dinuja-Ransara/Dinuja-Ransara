@@ -64,6 +64,15 @@ art += ('<ellipse cx="600" cy="668" rx="300" ry="14" fill="#000" opacity=".5"/>'
         '<path d="M345 566H855L825 638Q815 658 790 658H410Q385 658 375 638Z" fill="#5a3a34"/><rect x="332" y="552" width="536" height="20" rx="10" fill="#7a5048"/>'
         '<ellipse cx="600" cy="553" rx="245" ry="13" fill="#2c3a1c"/><path d="M560 556Q600 520 660 556Z" fill="#6b4a32"/>')
 
+# detail: bark grain, moss, blossoms earned by progress, falling leaves
+art += "".join(f'<path d="{d}" fill="none" stroke="#3b2a1e" stroke-width="2" stroke-dasharray="26 14 8 20" opacity=".6" transform="translate({k} 0)"/>' for d, w in limbs for k in (-w//4, w//6, w//3))
+art += "".join(f'<circle cx="{r.uniform(375,825):.0f}" cy="{r.uniform(546,560):.0f}" r="{r.uniform(3,9):.0f}" fill="{r.choice(["#3d5226","#536b2f","#6d7f3a"])}"/>' for _ in range(90))
+for i, x, y in r.sample(tufts[:alive], min(alive, total // 12)):
+    art += f'<circle class="b" style="animation-delay:-{r.uniform(0,4):.1f}s" cx="{x:.0f}" cy="{y:.0f}" r="4.5" fill="#e8b4bc"/>'
+if alive:
+    for k, (i, x, y) in enumerate(r.sample(tufts[:alive], min(alive, 10))):
+        art += f'<g class="f" style="animation-delay:{k*.9:.1f}s"><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="6" ry="3" fill="#8fae7e"/></g>'
+
 # contribution graph below, with energy flowing up from recent working days into the tree
 first = datetime.date(year, 1, 1)
 offset = (first.weekday() + 1) % 7
@@ -81,13 +90,13 @@ for n in range((datetime.date(year, 12, 31) - first).days + 1):
         lit.append((x + 8, y + 8))
     if day.day == 1:
         grid += f'<text x="{x}" y="706" font-size="14" fill="#8b949e">{day:%b}</text>'
-flow = "".join(f'<circle r="4" fill="#b7ff6a" opacity="0"><animateMotion dur="3.5s" begin="{i*.25:.2f}s" repeatCount="indefinite" path="M{x} {y}C{x} 610 600 660 600 540"/>'
+flow = "".join(f'<circle r="4" fill="#e6dcae" opacity="0"><animateMotion dur="3.5s" begin="{i*.25:.2f}s" repeatCount="indefinite" path="M{x} {y}C{x} 610 600 660 600 540"/>'
                f'<animate attributeName="opacity" values="0;1;1;0" dur="3.5s" begin="{i*.25:.2f}s" repeatCount="indefinite"/></circle>' for i, (x, y) in enumerate(lit[-14:]))
 
 status = "Fully grown. You did it." if grow == 1 else f"{GOAL - total} contributions to a full tree, {(datetime.date(year, 12, 31) - today).days} days left"
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Bonsai {grow:.0%} grown in {year}" font-family="Segoe UI,Arial,sans-serif">'
-       '<style>.sway{animation:s 6s ease-in-out infinite}@keyframes s{50%{transform:translate(3px,-2px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}circle{display:none}}</style>'
-       f'<rect width="1200" height="900" rx="24" fill="#0d1117"/><text x="44" y="70" font-size="44" font-weight="800" fill="#fff">{year} Bonsai</text>'
+       '<style>.b{animation:b 4s ease-in-out infinite}@keyframes b{50%{opacity:.35}}.f{opacity:0;animation:f 9s linear infinite}@keyframes f{10%{opacity:1}90%{opacity:.8}100%{transform:translate(-60px,260px);opacity:0}}.sway{animation:s 6s ease-in-out infinite}@keyframes s{50%{transform:translate(3px,-2px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}circle{display:none}}</style>'
+       f'<rect width="1200" height="900" rx="24" fill="#0d1117"/><circle cx="600" cy="300" r="280" fill="#e6e2d3" opacity=".045"/><circle cx="600" cy="300" r="220" fill="#e6e2d3" opacity=".035"/><text x="44" y="70" font-size="44" font-weight="800" fill="#fff">{year} Bonsai</text>'
        f'<text x="44" y="102" font-size="18" fill="#8b949e">{status}</text><text x="1156" y="78" text-anchor="end" font-size="56" font-weight="900" fill="#39d353">{grow:.0%}</text>'
        f'<text x="1156" y="106" text-anchor="end" font-size="18" fill="#8b949e">{total} of {GOAL} contributions</text>{art}{grid}{flow}</svg>')
 open("assets/contrib.svg", "w").write(svg)
