@@ -3,11 +3,11 @@
 
 <a href="https://www.dinujaransara.dev/"><img src="assets/header-samurai.svg" alt="Dinuja Ransara. Engineering ideas. Designing impact." width="100%"></a>
 
-[![Website](https://img.shields.io/badge/Website-71BF19?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dinujaransara.dev/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0D0D0D?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dinuja-ransara)
-[![YouTube](https://img.shields.io/badge/YouTube-0D0D0D?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@dinuja_ransara)
-[![Email](https://img.shields.io/badge/Email-0D0D0D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dinujaransara0204@gmail.com)
-[![CV](https://img.shields.io/badge/Download_CV-0D0D0D?style=for-the-badge)](https://www.dinujaransara.dev/cv)
+<a href="https://www.dinujaransara.dev/"><img src="assets/btn-website.svg" alt="Website" width="18%"></a>
+<a href="https://www.linkedin.com/in/dinuja-ransara"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="18%"></a>
+<a href="https://www.youtube.com/@dinuja_ransara"><img src="assets/btn-youtube.svg" alt="YouTube" width="18%"></a>
+<a href="mailto:dinujaransara0204@gmail.com"><img src="assets/btn-email.svg" alt="Email" width="18%"></a>
+<a href="https://www.dinujaransara.dev/cv"><img src="assets/btn-cv.svg" alt="My CV" width="18%"></a>
 
 
 <h2 align="center">Intelligent systems, engineered to be secure</h2>
