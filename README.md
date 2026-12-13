@@ -3,10 +3,10 @@
 
 <a href="https://www.dinujaransara.dev/"><img src="assets/header-samurai.svg" alt="Dinuja Ransara. Engineering ideas. Designing impact." width="100%"></a>
 
-<a href="https://www.dinujaransara.dev/"><img src="assets/btn-website.svg" alt="Website" width="18%"></a>
-<a href="https://www.linkedin.com/in/dinuja-ransara"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="18%"></a>
-<a href="https://www.youtube.com/@dinuja_ransara"><img src="assets/btn-youtube.svg" alt="YouTube" width="18%"></a>
-<a href="mailto:dinujaransara0204@gmail.com"><img src="assets/btn-email.svg" alt="Email" width="18%"></a>
+<a href="https://www.dinujaransara.dev/"><img src="assets/link-website.svg" alt="Website" width="18%"></a>
+<a href="https://www.linkedin.com/in/dinuja-ransara"><img src="assets/link-linkedin.svg" alt="LinkedIn" width="18%"></a>
+<a href="https://www.youtube.com/@dinuja_ransara"><img src="assets/link-youtube.svg" alt="YouTube" width="18%"></a>
+<a href="mailto:dinujaransara0204@gmail.com"><img src="assets/link-email.svg" alt="Email" width="18%"></a>
 
 
 <h2 align="center">Intelligent systems, engineered to be secure</h2>
