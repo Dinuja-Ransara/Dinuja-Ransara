@@ -7,7 +7,6 @@
 <a href="https://www.linkedin.com/in/dinuja-ransara"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="18%"></a>
 <a href="https://www.youtube.com/@dinuja_ransara"><img src="assets/btn-youtube.svg" alt="YouTube" width="18%"></a>
 <a href="mailto:dinujaransara0204@gmail.com"><img src="assets/btn-email.svg" alt="Email" width="18%"></a>
-<a href="https://www.dinujaransara.dev/cv"><img src="assets/btn-cv.svg" alt="My CV" width="18%"></a>
 
 
 <h2 align="center">Intelligent systems, engineered to be secure</h2>
