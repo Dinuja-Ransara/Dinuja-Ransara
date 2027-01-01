@@ -4,12 +4,27 @@ import datetime, math, os, random, re, sys, urllib.request
 USER = "Dinuja-Ransara"
 ORANGE, BG, PANEL, MUTED = "#FF8A1E", "#170D08", "#22130B", "#B59C8A"
 # name, total to START, total to FINISH, style. Each tree counts from 0 after the one before is complete.
-TREES = [("Twisted Juniper", 0, 100, "juniper"), ("Cascade Sakura", 100, 300, "sakura"), ("Coral Azalea", 300, 650, "azalea"),
-         ("Mountain Pine", 650, 1200, "pine"), ("Stone Garden Elm", 1200, 2000, "elm")]
-LEAVES = {"juniper": ["#1F3D17", "#356024", "#548532", "#84AE4B"], "sakura": ["#D4728F", "#EE9DB4", "#F9C9D6", "#FFEAF0"],
+TREES = [("Twisted Juniper", 0, 100, "juniper"),
+         ("Autumn Maple", 100, 200, "maple"),
+         ("Cascade Sakura", 200, 300, "sakura"),
+         ("Blossom Sakura", 300, 450, "blossom"),
+         ("Coral Azalea", 450, 650, "azalea"),
+         ("Snow Azalea", 650, 900, "snow"),
+         ("Golden Cypress", 900, 1200, "cypress"),
+         ("Mountain Pine", 1200, 1500, "pine"),
+         ("Stone Garden Elm", 1500, 1750, "elm"),
+         ("Ancient Forest", 1750, 2000, "forest")]
+LEAVES = {"maple": ["#9E2B0E", "#C8460F", "#E8701A", "#F7A03C"], "blossom": ["#D98BA6", "#EDA9C0", "#F8C8D8", "#FFE7EE"],
+          "snow": ["#3F6B28", "#6A9A3A", "#E9EEDD", "#FFFFFF"], "cypress": ["#16351F", "#24512B", "#3B7236", "#6C9A45"],
+          "forest": ["#21451F", "#376B27", "#578F31", "#8DB94A"],
+          "juniper": ["#1F3D17", "#356024", "#548532", "#84AE4B"], "sakura": ["#D4728F", "#EE9DB4", "#F9C9D6", "#FFEAF0"],
           "azalea": ["#B93F4C", "#E0606A", "#F2888A", "#FFB3AE"], "pine": ["#23401A", "#3F6B25", "#679A31", "#9CC548"],
           "elm": ["#1D4420", "#2F6B2C", "#4B8F37", "#7DB653"]}
-SHAPES = {"juniper": "M0 6C-7 3-6-5 0-8C6-5 7 3 0 6Z",
+SHAPES = {"maple": "M0-9L2-3L8-5L5 1L9 4L2 4L0 10L-2 4L-9 4L-5 1L-8-5L-2-3Z",
+          "blossom": "M0 0C-5-4-4-10-1-8L0-7L1-8C4-10 5-4 0 0C6-4 11 0 7 2C10 5 5 9 0 0C-5 9-10 5-7 2C-11 0-6-4 0 0Z",
+          "snow": "M0-8Q4-6 2-2Q9-4 7 1Q8 6 2 3Q2 9-2 7Q-4 6-2 3Q-9 6-8 1Q-8-4-2-2Q-4-7 0-8Z",
+          "cypress": "M0 5L-9-2L-2 1L-6-8L0-1L4-9L2 0L10-4Z", "forest": "M-8 2Q-7-5-1-4Q1-9 5-5Q10-4 8 2Q0 6-8 2Z",
+          "juniper": "M0 6C-7 3-6-5 0-8C6-5 7 3 0 6Z",
           "sakura": "M0 0C-5-4-4-10-1-8L0-7L1-8C4-10 5-4 0 0C6-4 11 0 7 2C10 5 5 9 0 0C-5 9-10 5-7 2C-11 0-6-4 0 0Z",
           "azalea": "M0-9Q5-7 2-2Q10-6 8 1Q10 7 2 3Q3 10-2 8Q-5 7-2 3Q-10 7-9 1Q-9-5-2-2Q-5-8 0-9Z",
           "pine": "M0 6L-10-3L-2 2L-8-9L0 0L-1-12L2 0L8-10L2 2L11-4Z", "elm": "M-11 2Q-3-7 10-3Q2 7-11 2Z"}
@@ -67,10 +82,36 @@ DESIGNS = {
                   ([(-15,-125),(-40,-230),(70,-150),(170,-205)],20,3), ([(-100,-240),(-150,-260),(-160,-280),(-200,-280)],13,3), ([(25,-285),(80,-300),(100,-310),(130,-300)],10,3)],
          [(20,-390,95,40),(-70,-345,75,32),(-200,-285,70,28),(80,-330,55,30),(140,-290,75,30),(200,-215,65,32),(100,-200,45,22)])}
 
+def classic(lean, ends, crown, big=1.0, deep=40):
+    """The earlier upright designs: one bending trunk with six side branches."""
+    limbs = [([(-lean*25, 4), (lean*85, -110), (-lean*90, -210), (lean*20, -330)], 66, 13)]
+    for k, (x, y) in enumerate(ends):
+        sy = y * .72
+        limbs.append(([(lean*8, sy), (x*.3, sy-35), (x*.65, y+35), (x, y+8)], 25 - k*2, 4))
+    return "bark", limbs, [(x, y, (88-k*3)*big, deep) for k, (x, y) in enumerate(ends)] + [(lean*20, crown, 100, 55)]
+
+WIDE = [(-215,-135), (195,-170), (-165,-250), (160,-280), (-70,-345), (80,-355)]
+DESIGNS["maple"] = classic(-1, WIDE, -385)
+DESIGNS["blossom"] = classic(1, WIDE, -385)
+DESIGNS["cypress"] = classic(-1, WIDE, -400, .85, 30)
+DESIGNS["snow"] = classic(0, [(-170,-130), (170,-135), (-110,-205), (115,-210), (-40,-255), (50,-250)], -270, 1.3, 52)
+trunks, clouds = [], []
+for k, (x, h) in enumerate([(-170,190),(-135,245),(-95,215),(-60,300),(-20,380),(20,340),(55,400),(95,290),(130,320),(170,250)]):
+    base = -8 - max(0, x) * .25
+    trunks.append(([(x, base), (x-6, base-h*.4), (x+8, base-h*.7), (x, base-h)], 15, 4))
+    clouds += [(x + (-1)**j * 22*(j % 3), base - h + j*44, 30 + j*9, 19) for j in range(3)]
+DESIGNS["forest"] = ("bark", trunks, clouds)
+
 def container(kind, r):
     """Pot (or driftwood) and ground details, each matching its reference photo."""
     def moss(n, w, top, deep):
         return "".join(f'<circle cx="{r.uniform(-w,w):.0f}" cy="{r.uniform(top,deep):.0f}" r="{r.uniform(3,9):.0f}" fill="{r.choice(["#3F5E18","#5F8222","#87A834"])}"/>' for _ in range(n))
+    if kind == "forest":
+        return ('<path d="M-275-30Q-160 55 40 55Q190 50 285-75L215-40Q120 12 0 8Q-150 6-275-30Z" fill="url(#bark)"/>'
+                '<path d="M-215-8Q-60-28 40-20Q140-34 225-62Q130 20 0 18Q-140 18-215-8Z" fill="#4C6B22"/>')
+    if kind in ("maple", "blossom", "snow", "cypress"):
+        return ('<path d="M-190 8H190L165 62Q158 74 138 74H-138Q-158 74-165 62Z" fill="url(#pot)"/>'
+                '<rect x="-204" y="-4" width="408" height="18" rx="9" fill="#657283"/>' + moss(90, 165, -9, 2))
     if kind == "sakura":
         grain = "".join(f'<path d="M{-285+k*6} {-62+k*12}Q{-190+k*8} {-20+k*6} {-40-k*9} {20+k*5}" fill="none" stroke="#3A332C" stroke-width="2.5" opacity=".6"/>' for k in range(9))
         return f'<path d="M-290-75L-215-88Q-170-40-110-48Q-60 10 10 45L-5 75L-200 66Q-240 20-255-20Z" fill="url(#stone)"/>{grain}'
@@ -95,14 +136,14 @@ def tree(kind, grow, seed, density=1.0, petals=True):
     wood = "".join(limb(p, a, b, bark) for p, a, b in limbs)
     x0, y0 = limbs[0][0][0]
     for dx in (-90, -55, 45, 85):  # roots gripping the soil
-        if kind != "sakura":
+        if kind not in ("sakura", "forest"):
             wood += limb([(x0, y0-18), (x0+dx*.3, y0-20), (x0+dx*.7, y0), (x0+dx, -3 if kind != "elm" else -12)], 22, 3, bark)
     if kind in ("juniper", "azalea"):  # twisted grain
         p = limbs[0][0]
         for o in (-22, -9, 7, 21):
             wood += (f'<path d="M{p[0][0]+o} {p[0][1]}C{p[1][0]+o*1.4} {p[1][1]} {p[2][0]-o} {p[2][1]} {p[3][0]+o*.4} {p[3][1]}" fill="none" '
                      f'stroke="{"#6B553F" if kind == "juniper" else "#2A180E"}" stroke-width="3" opacity=".75"/>')
-    dens = density * {"sakura": .65, "azalea": .8, "juniper": 1.25}.get(kind, 1)
+    dens = density * {"sakura": .65, "azalea": .8, "blossom": .6, "juniper": 1.25}.get(kind, 1)
     crown = "".join(pad(kind, *c, grow, dens, r, i) for i, c in enumerate(clouds))
     ground = container(kind, r)
     fall = ""
@@ -114,7 +155,7 @@ def tree(kind, grow, seed, density=1.0, petals=True):
     shadow = '<ellipse cx="0" cy="92" rx="260" ry="12" fill="#000" opacity=".45"/>'
     sway = f'<g class="t">{wood}{crown}</g>'
     # the elm's roots sit on top of its moss mound; other trunks start inside their pot
-    return shadow + (ground + sway if kind in ("elm", "sakura") else sway + ground) + fall
+    return shadow + (ground + sway if kind in ("elm", "sakura", "forest") else sway + ground) + fall
 
 CSS = ('<style>.w{animation:w 5s ease-in-out infinite alternate}@keyframes w{from{transform:rotate(-1.3deg)}to{transform:rotate(1.5deg) translateX(2px)}}'
        '.t{animation:t 8s ease-in-out infinite alternate}@keyframes t{from{transform:rotate(-.45deg)}to{transform:rotate(.55deg)}}'
@@ -142,47 +183,66 @@ def fetch(year):
 def text(x, y, s, size, fill="#fff", anchor="start", weight=400):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{s}</text>'
 
-def garden(year, days, path):
+def card(i, total, year):
+    """One collection card (208 x 224), black and ash. Locked trees keep their colours but stay softly blurred."""
+    name, a, b, kind = TREES[i]
+    done, current = total >= b, a <= total < b
+    art = tree(kind, 1 if done or not current else .3 + .7*(total-a)/(b-a), year + i, .45, False)
+    status = "Collected" if done else f"{total - a} / {b - a}" if current else f"Locked until {a}"
+    blur = "" if done or current else ' filter="url(#blur)"'
+    return (f'<rect x="1" y="1" width="206" height="222" rx="18" fill="#141414" stroke="{"#FFFFFF" if current else "#363636"}" stroke-width="2"/>'
+            f'<g{blur}><g transform="translate(104 152) scale(.3)">{art}</g></g>'
+            + text(104, 194, name, 17, anchor="middle", weight=700) + text(104, 214, status, 14, "#9C9C9C", "middle"))
+
+def svg(path, w, h, label, body):
+    open(path, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}" font-family="Segoe UI,Arial,sans-serif">'
+                          f'<defs>{DEFS}<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>{CSS}{body}</svg>')
+
+# a day's square depends on how many contributions it has: 0, 1-2, 3-5, 6-9, 10-14, 15+
+STEPS = [(15, "#FFD9A0"), (10, "#FFA940"), (6, "#F07A12"), (3, "#B0520C"), (1, "#6B330D"), (0, "#2A1B12")]
+def shade(c): return next(colour for least, colour in STEPS if c >= least)
+
+def garden(year, days, path, shelf):
+    """shelf=True adds all cards in a grid, for the picture you share."""
     total = sum(days.values())
-    prog = [min(1, max(0, (total - a) / (b - a))) for _, a, b, _ in TREES]
-    cur = next((i for i, p in enumerate(prog) if p < 1), len(TREES) - 1)
+    cur = next((i for i, t in enumerate(TREES) if total < t[2]), len(TREES) - 1)
     name, start, end, kind = TREES[cur]
-    status = f"{end - total} more to complete {name}" if total < end else "All five trees collected"
+    prog = min(1, (total - start) / (end - start))
+    status = f"{end - total} more to complete {name}" if total < end else "All ten trees collected"
     body = (text(44, 68, f"{year} Bonsai Garden", 42, weight=800) + text(44, 100, status, 19, MUTED)
             + text(1156, 72, total, 54, ORANGE, "end", 900) + text(1156, 100, "contributions", 18, MUTED, "end")
             + '<circle cx="600" cy="360" r="330" fill="url(#sun)"/>'
-            + f'<g transform="translate(600 610)">{tree(kind, .3 + .7*prog[cur], year + cur)}</g>'
+            + f'<g transform="translate(600 610)">{tree(kind, .45 + .55*prog, year + cur, 1.5)}</g>'
             + text(600, 735, f"{name}  {min(total, end) - start} / {end - start}", 24, anchor="middle", weight=700)
-            + f'<rect x="420" y="750" width="360" height="8" rx="4" fill="{PANEL}"/><rect x="420" y="750" width="{360*prog[cur]:.0f}" height="8" rx="4" fill="{ORANGE}"/>')
-    for i, (n, a, b, k) in enumerate(TREES):  # collection shelf
-        x, done = 44 + i * 226, prog[i] >= 1
-        open_ = done or i == cur
-        art = tree(k, 1 if done else .3 + .7*prog[i], year + i, .35, False)
-        body += (f'<rect x="{x}" y="786" width="208" height="224" rx="18" fill="{PANEL}" stroke="{ORANGE if i == cur else "#3A2416"}" stroke-width="2"/>'
-                 f'<g transform="translate({x+104} 938) scale(.3)" opacity="{1 if open_ else .18}">{art}</g>'
-                 + text(x+104, 980, n, 17, anchor="middle", weight=700)
-                 + text(x+104, 1000, "Collected" if done else "Locked" if i != cur else f"{total - a} / {b - a}", 14, ORANGE if done else MUTED, "middle"))
+            + f'<rect x="420" y="750" width="360" height="8" rx="4" fill="{PANEL}"/><rect x="420" y="750" width="{360*prog:.0f}" height="8" rx="4" fill="{ORANGE}"/>')
+    top = 786
+    if shelf:
+        body += "".join(f'<g transform="translate({44 + i%5*226} {786 + i//5*236})">{card(i, total, year)}</g>' for i in range(len(TREES)))
+        top += 472
     first = datetime.date(year, 1, 1)
-    peak = max(days.values()) or 1
     for n in range((datetime.date(year, 12, 31) - first).days + 1):
         d = first + datetime.timedelta(n)
         w, wd = divmod(n + (first.weekday() + 1) % 7, 7)
-        x, y = 44 + w * 21, 1050 + wd * 21
+        x, y = 44 + w * 21, top + 30 + wd * 21
         c = days.get(d.isoformat(), 0)
-        lv = min(4, 1 + int((c / peak) ** .5 * 3.99)) if c else 0
-        body += f'<rect x="{x}" y="{y}" width="16" height="16" rx="3" fill="{[PANEL, "#5A2C0C", "#99470E", "#D96A12", "#FFA94D"][lv]}"/>'
+        body += f'<rect x="{x}" y="{y}" width="16" height="16" rx="3" fill="{shade(c)}"><title>{c} on {d}</title></rect>'
         if d.day == 1:
-            body += text(x, 1038, f"{d:%b}", 14, MUTED)
-    open(path, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220" role="img" aria-label="{year} bonsai garden, {total} contributions" font-family="Segoe UI,Arial,sans-serif">'
-                          f'<defs>{DEFS}</defs>{CSS}<rect width="1200" height="1220" rx="24" fill="{BG}"/>{body}</svg>')
+            body += text(x, top + 18, f"{d:%b}", 14, MUTED)
+    body += text(1012, top + 200, "Less", 13, MUTED, "end") + text(1150, top + 200, "More", 13, MUTED)
+    body += "".join(f'<rect x="{1020 + k*21}" y="{top + 187}" width="16" height="16" rx="3" fill="{colour}"/>' for k, (_, colour) in enumerate(reversed(STEPS)))
+    h = top + 224
+    svg(path, 1200, h, f"{year} bonsai garden, {total} contributions", f'<rect width="1200" height="{h}" rx="24" fill="{BG}"/>{body}')
     print(path, total)
 
 if __name__ == "__main__":
     year = datetime.date.today().year
     if "--preview" in sys.argv:  # every tree unlocked, sample data
-        garden(year, {f"{year}-{m:02}-{d:02}": 6 for m in range(1, 13) for d in range(1, 29)}, "preview.svg")
+        garden(year, {f"{year}-{m:02}-{d:02}": 6 for m in range(1, 13) for d in range(1, 29)}, "preview.svg", True)
     else:
-        garden(year, fetch(year), "assets/contrib.svg")
+        days = fetch(year)
+        garden(year, days, "assets/contrib.svg", False)
+        for i in range(len(TREES)):
+            svg(f"assets/card-{i}.svg", 208, 224, TREES[i][0], card(i, sum(days.values()), year))
         last = f"assets/garden-{year-1}.svg"
         if datetime.date.today().month == 1:  # keep refreshing through January, then frozen forever
-            garden(year - 1, fetch(year - 1), last)
+            garden(year - 1, fetch(year - 1), last, True)
