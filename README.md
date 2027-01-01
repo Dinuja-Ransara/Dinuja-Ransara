@@ -42,7 +42,10 @@ Generative AI, REST APIs and MVC, cryptography, TCP/IP networking, threat modeli
 <h2 align="center">My code bonsai</h2>
 
 
-<img src="assets/contrib.svg" alt="Yearly contribution bonsai" width="100%">
+<img src="assets/contrib.svg" alt="Bonsai garden grown from my contributions" width="100%">
+
+Five trees a year, unlocked one at a time: 100, 300, 650, 1,200 and 2,000 contributions.
+[My 2026 garden](assets/garden-2026.png) · [Share it on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https://github.com/Dinuja-Ransara/Dinuja-Ransara/blob/main/assets/garden-2026.png)
 
 <br>
 

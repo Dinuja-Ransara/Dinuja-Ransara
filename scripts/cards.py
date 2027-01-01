@@ -12,7 +12,7 @@ for n, (name, file, l1, l2, c) in enumerate(P):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="580" height="160" viewBox="0 0 580 160" role="img" aria-label="{name}" font-family="Segoe UI,Arial,sans-serif">'
            '<style>.o{stroke-dasharray:16 84;animation:o 6s linear infinite}@keyframes o{to{stroke-dashoffset:-100}}@media (prefers-reduced-motion:reduce){.o{animation:none}}</style>'
            '<clipPath id="k"><rect x="18" y="18" width="124" height="124" rx="26"/></clipPath>'
-           '<rect x="2" y="2" width="576" height="156" rx="30" fill="#12161d" stroke="#2a313c" stroke-width="2"/>'
+           '<rect x="2" y="2" width="576" height="156" rx="30" fill="#1D100A" stroke="#4A2A14" stroke-width="2"/>'
            f'<rect class="o" x="2" y="2" width="576" height="156" rx="30" fill="none" stroke="{c}" stroke-width="3" pathLength="100"/>'
            f'<image x="18" y="18" width="124" height="124" clip-path="url(#k)" href="data:image/png;base64,{logo}"/>'
            f'<text x="164" y="58" font-size="32" font-weight="700" fill="#ffffff">{name}</text>'
